@@ -78,7 +78,11 @@ def fetch(start: date, end: date):
         for d in w["contributionDays"]:
             days[date.fromisoformat(d["date"])] = (
                 d["contributionCount"], LEVEL_INDEX.get(d["contributionLevel"], 0))
-    return days, cal["totalContributions"], coll["totalCommitContributions"]
+    # Don't trust the API's calendar total: sum only the days inside [start, end]
+    total = sum(count for d, (count, _) in days.items() if start <= d <= end)
+    print(f"API totalContributions={cal['totalContributions']}, "
+          f"summed for {start}..{end}={total}, commits={coll['totalCommitContributions']}")
+    return days, total, coll["totalCommitContributions"]
 
 
 def mock(start: date, end: date):
