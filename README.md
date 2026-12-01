@@ -87,14 +87,7 @@
 
 <div align="center">
 
-<!-- <img src="https://streak-stats.demolab.com?user=rahullodhi12&theme=tokyonight&hide_border=true" alt="streak" /> -->
-<table>
-  <tr>
-    <td align="center" valign="middle"><img src="./heatmap.svg" alt="Contribution heatmap, current month" /></td>
-    <td align="center" valign="middle"><img src="./total.svg" alt="Total contributions, current month" /></td>
-    <td align="center" valign="middle"><img src="./commits.svg" alt="Total commits, current month" /></td>
-  </tr>
-</table>
+<img src="https://streak-stats.demolab.com?user=rahullodhi12&theme=tokyonight&hide_border=true" alt="streak" />
 
 <!-- <br/><br/> -->
 
