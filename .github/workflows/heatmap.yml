@@ -1,0 +1,42 @@
+name: Update contribution heatmap
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes (GitHub may delay scheduled runs a bit)
+  workflow_dispatch:          # run manually from the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - scripts/generate_heatmap.py
+      - .github/workflows/heatmap.yml
+
+permissions:
+  contents: write
+
+jobs:
+  heatmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate heatmap, contributions and commits cards
+        env:
+          # Add a secret HEATMAP_TOKEN (personal access token, scope read:user)
+          # to include private contributions; otherwise only public ones count.
+          GH_TOKEN: ${{ secrets.HEATMAP_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          HEATMAP_RANGE: month        # change to "months" for the last N months
+          HEATMAP_MONTHS: "4"
+        run: python scripts/generate_heatmap.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add heatmap.svg total.svg commits.svg
+          git diff --cached --quiet || git commit -m "chore: update contribution heatmap"
+          git push
